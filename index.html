@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ECO BLOOM｜聲音轉譯花器</title>
+    <meta name="description" content="把聲音，種成花，讓記憶再次盛開。ECO BLOOM 將重要的聲音記憶轉化為日常花器。">
+    <meta name="theme-color" content="#f5f0e7">
+    <style>
+        :root {
+            color-scheme: light;
+            --paper: #f5f0e7;
+            --paper-deep: #ebe2d5;
+            --ink: #32271f;
+            --muted: #76675b;
+            --clay: #82472f;
+            --line: #c9b9a7;
+            --serif: Georgia, "Noto Serif TC", "Songti TC", serif;
+            --sans: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #d7c8b7;
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .site-shell {
+            width: min(1440px, calc(100% - 48px));
+            margin: 24px auto;
+            overflow: hidden;
+            border-radius: 22px;
+            background: var(--paper);
+            box-shadow: 0 18px 60px rgb(61 42 27 / 12%);
+        }
+
+        .site-header {
+            display: flex;
+            min-height: 82px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 18px clamp(24px, 5vw, 72px);
+            border-bottom: 1px solid rgb(80 57 40 / 12%);
+        }
+
+        .brand {
+            flex: 0 0 auto;
+            font-family: var(--serif);
+            font-size: clamp(1.35rem, 2.2vw, 2rem);
+            letter-spacing: 0.18em;
+            text-decoration: none;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: clamp(18px, 3vw, 42px);
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+        }
+
+        .main-nav a:hover,
+        .main-nav a:focus-visible {
+            color: var(--clay);
+        }
+
+        .nav-cta,
+        .button {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 24px;
+            border: 1px solid var(--clay);
+            border-radius: 999px;
+            background: var(--clay);
+            color: #fffaf3;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: background-color 160ms ease, color 160ms ease;
+        }
+
+        .nav-cta:hover,
+        .button:hover {
+            background: transparent;
+            color: var(--clay);
+        }
+
+        .hero {
+            display: grid;
+            min-height: min(680px, 58vw);
+            grid-template-columns: 1.3fr 0.85fr;
+            background: var(--paper-deep);
+        }
+
+        .hero-image,
+        .story-image,
+        .feature-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-image {
+            min-height: 480px;
+        }
+
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            padding: clamp(32px, 6vw, 88px);
+        }
+
+        .eyebrow {
+            margin: 0 0 18px;
+            color: var(--clay);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--serif);
+            font-weight: 400;
+        }
+
+        h1 {
+            max-width: 10ch;
+            margin-bottom: 18px;
+            font-size: clamp(2.7rem, 5.2vw, 5.2rem);
+            line-height: 1.06;
+        }
+
+        h1 span {
+            display: block;
+            margin-top: 0.18em;
+            font-family: var(--sans);
+            font-size: 0.37em;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            line-height: 1.5;
+        }
+
+        .hero-lead {
+            max-width: 28rem;
+            margin-bottom: 28px;
+            color: var(--muted);
+            font-family: var(--serif);
+            font-size: clamp(1.08rem, 1.5vw, 1.35rem);
+        }
+
+        .section {
+            padding: clamp(64px, 9vw, 120px) clamp(24px, 6vw, 88px);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 34px;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 0;
+            font-size: clamp(2rem, 3.5vw, 3.5rem);
+            line-height: 1.1;
+        }
+
+        .section-heading p {
+            max-width: 25rem;
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .collection {
+            background: #faf7f1;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            min-width: 0;
+        }
+
+        .product-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1.08;
+            margin-bottom: 18px;
+            object-fit: cover;
+            background: var(--paper-deep);
+        }
+
+        .product-card h3 {
+            margin: 0 0 4px;
+            font-size: 1.35rem;
+        }
+
+        .product-card p {
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .story {
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            align-items: center;
+            gap: clamp(32px, 7vw, 100px);
+            padding: 0;
+            background: #e8dfd2;
+        }
+
+        .story-image {
+            min-height: 480px;
+        }
+
+        .story-copy {
+            max-width: 38rem;
+            padding: 64px clamp(24px, 5vw, 72px) 64px 0;
+        }
+
+        .story-copy h2,
+        .process h2,
+        .flowers h2 {
+            margin-bottom: 20px;
+            font-size: clamp(2.2rem, 4vw, 4rem);
+            line-height: 1.12;
+        }
+
+        .story-copy p:not(.eyebrow) {
+            color: var(--muted);
+        }
+
+        .process {
+            background: var(--paper);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0;
+            margin-top: 48px;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .step {
+            padding: 28px 28px 32px 0;
+        }
+
+        .step + .step {
+            padding-left: 28px;
+            border-left: 1px solid var(--line);
+        }
+
+        .step-number {
+            display: block;
+            margin-bottom: 28px;
+            color: var(--clay);
+            font-family: var(--serif);
+            font-size: 1.2rem;
+        }
+
+        .step h3 {
+            margin-bottom: 8px;
+            font-size: 1.4rem;
+        }
+
+        .step p {
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 0.93rem;
+        }
+
+        .feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: stretch;
+            background: var(--clay);
+            color: #fff8ef;
+        }
+
+        .feature-image {
+            min-height: 440px;
+        }
+
+        .feature-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: clamp(40px, 7vw, 100px);
+        }
+
+        .feature-copy .eyebrow {
+            color: #e6c6a9;
+        }
+
+        .feature-copy h2 {
+            margin-bottom: 18px;
+            font-size: clamp(2.1rem, 4vw, 3.8rem);
+            line-height: 1.12;
+        }
+
+        .feature-copy p {
+            max-width: 32rem;
+            margin-bottom: 0;
+            color: #f0dfd0;
+        }
+
+        .flowers {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            align-items: center;
+            gap: clamp(32px, 7vw, 100px);
+            background: #faf7f1;
+        }
+
+        .flowers-copy {
+            max-width: 34rem;
+        }
+
+        .flowers-copy p:not(.eyebrow) {
+            color: var(--muted);
+        }
+
+        .flowers-image {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1.2 / 1;
+            object-fit: cover;
+        }
+
+        .closing {
+            padding: clamp(64px, 9vw, 120px) 24px;
+            background: var(--paper-deep);
+            text-align: center;
+        }
+
+        .closing h2 {
+            margin-bottom: 12px;
+            font-size: clamp(2.2rem, 4.5vw, 4.4rem);
+            line-height: 1.12;
+        }
+
+        .closing p {
+            margin-bottom: 26px;
+            color: var(--muted);
+        }
+
+        .site-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 24px clamp(24px, 5vw, 72px);
+            border-top: 1px solid var(--line);
+            background: var(--paper);
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .site-footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 760px) {
+            .site-shell {
+                width: min(100% - 24px, 680px);
+                margin: 12px auto;
+                border-radius: 16px;
+            }
+
+            .site-header {
+                min-height: 70px;
+                flex-wrap: wrap;
+                gap: 12px;
+                padding: 16px 20px;
+            }
+
+            .main-nav {
+                order: 2;
+                width: 100%;
+                justify-content: space-between;
+                gap: 12px;
+                font-size: 0.8rem;
+            }
+
+            .main-nav .nav-cta {
+                min-height: 36px;
+                padding: 6px 14px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                min-height: 0;
+                aspect-ratio: 1.25 / 1;
+            }
+
+            .hero-copy {
+                padding: 36px 28px 42px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 24px 14px;
+            }
+
+            .product-card:last-child {
+                grid-column: 1 / -1;
+                width: calc(50% - 7px);
+            }
+
+            .story,
+            .feature,
+            .flowers {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .story-image,
+            .feature-image {
+                min-height: 0;
+                aspect-ratio: 1.2 / 1;
+            }
+
+            .story-copy,
+            .feature-copy {
+                max-width: none;
+                padding: 40px 28px 48px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .step {
+                padding: 22px 0;
+            }
+
+            .step + .step {
+                padding-left: 0;
+                border-top: 1px solid var(--line);
+                border-left: 0;
+            }
+
+            .step-number {
+                margin-bottom: 12px;
+            }
+
+            .flowers-copy {
+                padding-bottom: 32px;
+            }
+
+            .flowers-image {
+                aspect-ratio: 1.2 / 1;
+            }
+
+            .site-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .main-nav {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                column-gap: 16px;
+            }
+
+            .main-nav .nav-cta {
+                margin-left: auto;
+            }
+
+            .section {
+                padding-right: 20px;
+                padding-left: 20px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card:last-child {
+                grid-column: auto;
+                width: auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="site-shell">
+        <header class="site-header">
+            <a class="brand" href="#" aria-label="ECO BLOOM 首頁">ECO BLOOM</a>
+            <nav class="main-nav" aria-label="主要導覽">
+                <a href="#collection">花器系列</a>
+                <a href="#story">品牌故事</a>
+                <a href="#process">客製流程</a>
+                <a class="nav-cta" href="#customize">開始訂製</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <img
+                    class="hero-image"
+                    src="https://images.unsplash.com/photo-1597696929736-6d13bed8e6a8?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
+                    alt="木質桌面上的多款自然色系陶瓷花器"
+                    fetchpriority="high">
+                <div class="hero-copy">
+                    <p class="eyebrow">A sound, kept in bloom</p>
+                    <h1 id="hero-title">ECO BLOOM<span>聲音轉譯花器</span></h1>
+                    <p class="hero-lead">把聲音，種成花，讓記憶再次盛開。</p>
+                    <a class="button" href="#collection">探索聲音花器 <span aria-hidden="true">&nbsp;→</span></a>
+                </div>
+            </section>
+
+            <section class="section collection" id="collection" aria-labelledby="collection-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Made from your memories</p>
+                        <h2 id="collection-title">讓重要的聲音，有自己的形狀</h2>
+                    </div>
+                    <p>每只花器，都是一段真實聲音記憶的專屬造型。</p>
+                </div>
+                <div class="product-grid">
+                    <article class="product-card">
+                        <img
+                            src="https://images.unsplash.com/photo-1631125915902-d8abe9225ff2?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                            alt="擺放在桌面上的三只陶土花器"
+                            loading="lazy">
+                        <h3>聲音花器</h3>
+                        <p>透過參數化設計，將聲音特徵化為獨一無二的輪廓。</p>
+                    </article>
+                    <article class="product-card">
+                        <img
+                            src="https://images.unsplash.com/photo-1481401908818-600b7a676c0d?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                            alt="排列展示的陶製花瓶與水壺"
+                            loading="lazy">
+                        <h3>記憶底座</h3>
+                        <p>將花器放上電子底座，即可播放與它相連的聲音。</p>
+                    </article>
+                    <article class="product-card">
+                        <img
+                            src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                            alt="盛開的黃色花朵"
+                            loading="lazy">
+                        <h3>花種搭配</h3>
+                        <p>依照喜好選擇花種，為日常花器添上新的生命。</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="story" id="story" aria-labelledby="story-title">
+                <img
+                    class="story-image"
+                    src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt="窗邊綠意與自然光，營造安靜的居家角落"
+                    loading="lazy">
+                <div class="story-copy">
+                    <p class="eyebrow">Our story</p>
+                    <h2 id="story-title">讓那些聲音，重新被看見</h2>
+                    <p>ECO BLOOM 將重要的聲音記憶轉化為日常花器，讓聲音不只留在檔案裡，也能再次被看見、聽見與珍藏。</p>
+                    <p>現代人記錄影音越來越方便，珍貴片段卻也可能淹沒在大量檔案裡。那些看不見的聲音，常帶我們回到某個人、某個時刻；因為承載著關係，每一段都格外珍貴。</p>
+                    <p>ECO BLOOM 希望讓容易被遺忘的聲音再次被聽見，像種子一樣在生活中重新綻放。</p>
+                </div>
+            </section>
+
+            <section class="section process" id="process" aria-labelledby="process-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">A memory, taking shape</p>
+                        <h2 id="process-title">為一段聲音，親手留下位置</h2>
+                    </div>
+                    <p>從珍藏的聲音，到專屬花器與花種搭配，讓記憶成為生活的一部分。</p>
+                </div>
+                <div class="steps">
+                    <article class="step">
+                        <span class="step-number">01</span>
+                        <h3>選一段聲音</h3>
+                        <p>挑選生命中想好好珍藏的聲音記憶。</p>
+                    </article>
+                    <article class="step">
+                        <span class="step-number">02</span>
+                        <h3>轉譯成花器</h3>
+                        <p>將聲音特徵轉化為專屬的可視化造型。</p>
+                    </article>
+                    <article class="step">
+                        <span class="step-number">03</span>
+                        <h3>搭配花與底座</h3>
+                        <p>挑選喜愛的花種，放上底座再次聽見那段聲音。</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="feature" aria-labelledby="feature-title">
+                <img
+                    class="feature-image"
+                    src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt="陶藝創作過程中的手作器皿"
+                    loading="lazy">
+                <div class="feature-copy">
+                    <p class="eyebrow">Form follows sound</p>
+                    <h2 id="feature-title">每一道曲線，都有一段故事</h2>
+                    <p>透過參數化設計，將聲音特徵轉化成可視化造型。每只花瓶都代表一段真實的聲音記憶；放上電子底座，熟悉的聲音便在生活裡再次響起。</p>
+                </div>
+            </section>
+
+            <section class="section flowers" aria-labelledby="flowers-title">
+                <div class="flowers-copy">
+                    <p class="eyebrow">Flowers for your vessel</p>
+                    <h2 id="flowers-title">讓記憶，在花開時繼續</h2>
+                    <p>為花器挑選合適的花種，讓每一段聲音記憶，長成獨一無二的生活風景。</p>
+                    <p>從花器造型到花種選擇，依照自己的喜好搭配，讓珍藏的聲音持續陪伴日常。</p>
+                </div>
+                <img
+                    class="flowers-image"
+                    src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt="插在花瓶中的季節花材"
+                    loading="lazy">
+            </section>
+
+            <section class="closing" id="customize" aria-labelledby="closing-title">
+                <p class="eyebrow">Keep what matters close</p>
+                <h2 id="closing-title">把珍貴的聲音，種進生活裡</h2>
+                <p>讓一段記憶，成為每天都能看見、聽見的陪伴。</p>
+                <a class="button" href="#process">了解客製流程 <span aria-hidden="true">&nbsp;→</span></a>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <a class="brand" href="#" aria-label="ECO BLOOM 回到首頁">ECO BLOOM</a>
+            <p>把聲音，種成花，讓記憶再次盛開。</p>
+        </footer>
+    </div>
+</body>
+</html>
